@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "delta-ai"
+version = "0.1.0"
+description = "Local-first desktop AI assistant MVP"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.7.0",
+  "pyautogui>=0.9.54",
+  "pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+voice = [
+  "edge-tts>=6.1.0",
+  "pyttsx3>=2.90",
+  "openai-whisper>=20231117",
+  "sounddevice>=0.4.6",
+]
+memory = [
+  "chromadb>=0.5.0",
+  "sentence-transformers>=3.0.0",
+]
+vision = [
+  "pytesseract>=0.3.10",
+  "pillow>=10.0.0",
+]
+browser = [
+  "playwright>=1.45.0",
+]
+
+[project.scripts]
+delta = "delta_ai.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
